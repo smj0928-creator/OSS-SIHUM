@@ -197,7 +197,13 @@
   el.retry.addEventListener("click",()=>{if(!state.wrong.length)return;const wrong=state.wrong.map(x=>x.question._source||x.question);startQuiz(wrong,state.activeSet,true);});
   document.addEventListener("change",(event)=>{if(event.target.name==="typeMode")renderCounts();});
   document.addEventListener("keydown",(event)=>{
-    if(!el.quiz.classList.contains("active")||state.answered)return;
+    if(!el.quiz.classList.contains("active"))return;
+    if(event.key==="Enter"&&state.answered){
+      event.preventDefault();
+      if(state.index<state.questions.length-1){state.index++;renderQuestion();}else renderResults();
+      return;
+    }
+    if(state.answered)return;
     const q=state.questions[state.index];
     if(q.type==="mc"&&/^[1-8]$/.test(event.key))answer(Number(event.key)-1);
     if(q.type==="ox"&&event.key.toLowerCase()==="o")answer(0);
