@@ -2,6 +2,12 @@
 
 Git 실습 문제를 두 개의 독립된 문제 세트로 나누어 학습하는 정적 웹 퀴즈입니다
 
+## 웹에서 바로 실행
+
+[**OSS 실습 문제 풀이 시작하기**](https://smj0928-creator.github.io/OSS-SIHUM/)
+
+> GitHub Pages 배포가 완료되면 위 링크에서 퀴즈를 바로 이용할 수 있습니다. 처음 배포하는 경우 아래의 GitHub Pages 설정을 먼저 확인하세요
+
 ## 문제 세트
 
 1. **Git 고급 실습 문제** — `git_practice_questions_part2.docx` 기반 120문항
@@ -32,7 +38,7 @@ Git 실습 문제를 두 개의 독립된 문제 세트로 나누어 학습하�
 
 GitHub 저장소의 **Settings → Pages**에서 배포 소스를 `Deploy from a branch`, 브랜치를 `main`, 폴더를 `/(root)`로 지정한 뒤 저장합니다
 
-배포가 완료되면 저장소의 Pages 주소에서 웹앱을 사용할 수 있습니다
+배포가 완료되면 위의 웹 실행 링크에서 웹앱을 사용할 수 있습니다
 
 ## 문제 데이터 관리
 
