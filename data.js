@@ -36,6 +36,7 @@
     }
     await loadPako();
     decoded = new TextDecoder("utf-8").decode(window.pako.inflate(bytes));
+  }
   const raw = JSON.parse(decoded);
   window.QUIZ_DATA = {
     sets: [
