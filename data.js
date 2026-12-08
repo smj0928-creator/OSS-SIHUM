@@ -9,17 +9,33 @@
     const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate"));
     decoded = new TextDecoder("utf-8").decode(await new Response(stream).arrayBuffer());
   } catch (nativeError) {
-    // 모바일 브라우저의 미지원 또는 기본 압축 해제 실패 시 대체 라이브러리 사용
-    await new Promise((resolve, reject) => {
-      if (window.pako) return resolve();
-      const script = document.createElement("script");
-      script.src = "https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js";
-      script.onload = resolve;
-      script.onerror = () => reject(new Error("압축 해제 라이브러리를 불러오지 못했습니다"));
-      document.head.appendChild(script);
-    });
+    // 기본 압축 해제 기능이 없거나 실패하면 서로 다른 CDN을 순서대로 시도
+    async function loadPako() {
+      if (window.pako?.inflate) return;
+      const urls = [
+        "https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js",
+        "https://unpkg.com/pako@2.1.0/dist/pako.min.js"
+      ];
+      let lastError;
+      for (const url of urls) {
+        try {
+          await new Promise((resolve, reject) => {
+            const script = document.createElement("script");
+            script.src = url;
+            script.onload = resolve;
+            script.onerror = () => reject(new Error("라이브러리 다운로드 실패: " + url));
+            document.head.appendChild(script);
+          });
+          if (window.pako?.inflate) return;
+          throw new Error("압축 해제 라이브러리가 정상적으로 실행되지 않았습니다");
+        } catch (error) {
+          lastError = error;
+        }
+      }
+      throw lastError || new Error("압축 해제 라이브러리를 불러오지 못했습니다");
+    }
+    await loadPako();
     decoded = new TextDecoder("utf-8").decode(window.pako.inflate(bytes));
-  }
   const raw = JSON.parse(decoded);
   window.QUIZ_DATA = {
     sets: [
