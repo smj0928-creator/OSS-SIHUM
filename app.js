@@ -76,7 +76,7 @@
     return type==="mc"?"객관식":type==="ox"?"OX":"주관식";
   }
   function buildAttempt(source) {
-    const q={...source};
+    const q={...source,_source:source};
     if (source.type==="mc") {
       const entries=source.choices.map((text,index)=>({text,correct:index===source.answer}));
       const mixed=shuffle(entries);
@@ -194,7 +194,7 @@
   el.home.addEventListener("click",()=>showScreen(el.start));
   el.restart.addEventListener("click",()=>showScreen(el.start));
   el.next.addEventListener("click",()=>{if(!state.answered)return;if(state.index<state.questions.length-1){state.index++;renderQuestion();}else renderResults();});
-  el.retry.addEventListener("click",()=>{if(!state.wrong.length)return;const wrong=state.wrong.map(x=>x.question.source||x.question);startQuiz(wrong,state.activeSet,true);});
+  el.retry.addEventListener("click",()=>{if(!state.wrong.length)return;const wrong=state.wrong.map(x=>x.question._source||x.question);startQuiz(wrong,state.activeSet,true);});
   document.addEventListener("change",(event)=>{if(event.target.name==="typeMode")renderCounts();});
   document.addEventListener("keydown",(event)=>{
     if(!el.quiz.classList.contains("active")||state.answered)return;
