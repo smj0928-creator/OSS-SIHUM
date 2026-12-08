@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <meta name="description" content="Git 고급 실습과 OSS 10~13주차 문제를 선택해 학습하는 퀴즈">
+  <title>OSS 실습 문제 풀이</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section id="startScreen" class="screen active">
+      <header class="hero">
+        <p class="eyebrow">OSS STUDY · QUIZ</p>
+        <h1>OSS 실습 문제 풀이</h1>
+        <p>학습할 문제 자료를 선택하고 나만의 속도로 풀어보세요</p>
+      </header>
+      <div class="card">
+        <h2>문제 자료 선택</h2>
+        <div id="setList" class="set-list"></div>
+        <fieldset class="settings">
+          <legend>출제 유형</legend>
+          <label class="choice-tile"><input type="radio" name="typeMode" value="all" checked><span>전체 <small id="countAll"></small></span></label>
+          <label class="choice-tile"><input type="radio" name="typeMode" value="mc"><span>객관식 <small id="countMc"></small></span></label>
+          <label class="choice-tile"><input type="radio" name="typeMode" value="ox"><span>OX <small id="countOx"></small></span></label>
+          <label class="choice-tile"><input type="radio" name="typeMode" value="short"><span>주관식 <small id="countShort"></small></span></label>
+        </fieldset>
+        <label class="check-row"><input id="shuffleQuestions" type="checkbox" checked> 문제 순서 무작위로 섞기</label>
+        <button id="startButton" class="btn primary full" disabled>문제 세트를 선택하세요</button>
+        <p id="startNotice" class="notice" role="status"></p>
+      </div>
+    </section>
+
+    <section id="quizScreen" class="screen" aria-live="polite">
+      <div class="quiz-header">
+        <button id="homeButton" class="btn subtle small">세트 선택</button>
+        <div class="progress-copy"><strong id="progressText"></strong><span id="scoreText"></span></div>
+      </div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <article class="card question-card">
+        <div class="meta"><span id="setBadge" class="badge"></span><span id="typeBadge" class="badge pale"></span><span id="topicBadge" class="topic"></span></div>
+        <h2 id="questionText"></h2>
+        <div id="answerArea"></div>
+        <div id="feedback" class="feedback" hidden>
+          <strong id="feedbackTitle"></strong>
+          <p id="correctAnswer"></p>
+          <p id="explanation"></p>
+        </div>
+        <button id="nextButton" class="btn primary full" hidden>다음 문제</button>
+      </article>
+      <p class="keyboard-hint">키보드: 객관식 1~8 · O/X · Enter로 다음 문제</p>
+    </section>
+
+    <section id="resultScreen" class="screen">
+      <div class="card result-card">
+        <p class="eyebrow">QUIZ RESULT</p>
+        <h2>학습 결과</h2>
+        <p id="resultScore" class="result-score"></p>
+        <p id="resultRate" class="muted"></p>
+        <div class="result-actions">
+          <button id="retryWrongButton" class="btn primary">오답만 다시 풀기</button>
+          <button id="restartButton" class="btn subtle">다른 세트 선택</button>
+        </div>
+      </div>
+      <div id="wrongSection" class="card">
+        <h3>틀린 문제 다시 보기</h3>
+        <ol id="wrongList" class="wrong-list"></ol>
+      </div>
+    </section>
+  </main>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
